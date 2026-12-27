@@ -1,7 +1,9 @@
+.venv/
 venv/
 __pycache__/
 *.pyc
-*.log
-*.db
-*.sqlite3
+.pytest_cache/
+.ruff_cache/
+.chroma/
 .env
+*.egg-info/
