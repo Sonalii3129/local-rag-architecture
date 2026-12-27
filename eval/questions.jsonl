@@ -1,0 +1,47 @@
+{"split": "dev", "question": "What time do nightly extracts have to arrive?", "section": "File Intake > Delivery window"}
+{"split": "dev", "question": "What happens if the control file row count is different?", "section": "File Intake > Control file"}
+{"split": "dev", "question": "Is a missing agent code blocking?", "section": "Validation Rules > Required fields"}
+{"split": "dev", "question": "Why would a premium be negative?", "section": "Validation Rules > Amount checks"}
+{"split": "dev", "question": "How big can the difference in premium totals be?", "section": "Reconciliation > Tolerance"}
+{"split": "dev", "question": "Who signs off the month-end balance?", "section": "Reconciliation > Month-end sign-off"}
+{"split": "dev", "question": "Is it safe to run the same business date twice?", "section": "Reruns and Recovery > How reruns stay safe"}
+{"split": "dev", "question": "How long do rows stay in the reject table?", "section": "Reject Handling > Retention"}
+{"split": "dev", "question": "Who can see full social security numbers?", "section": "Access and Privacy > Masking"}
+{"split": "dev", "question": "How quickly must a failed nightly load be acknowledged?", "section": "On-Call Guide > Response times"}
+{"split": "dev", "question": "What is shadow mode?", "section": "Change Process > Rule changes"}
+{"split": "dev", "question": "How do we roll back a release?", "section": "Change Process > Rollback"}
+{"split": "dev", "question": "What is the company's parental leave policy?", "section": null}
+{"split": "dev", "question": "Which cloud provider hosts the warehouse?", "section": null}
+{"split": "dev", "question": "How much does the reporting tool cost per user?", "section": null}
+{"split": "dev", "question": "What is the wifi password for the office?", "section": null}
+{"split": "dev", "question": "How do I reset my laptop?", "section": null}
+{"split": "test", "question": "What should an extract file be called?", "section": "File Intake > File naming"}
+{"split": "test", "question": "What if the same file is sent twice?", "section": "File Intake > Duplicate deliveries"}
+{"split": "test", "question": "What's the difference between a warning and a blocking rule?", "section": "Validation Rules > Severity levels"}
+{"split": "test", "question": "Can the effective date be after the termination date?", "section": "Validation Rules > Date checks"}
+{"split": "test", "question": "How many bad rows does it take to stop a load?", "section": "Validation Rules > Reject threshold"}
+{"split": "test", "question": "When is the balance log ready each day?", "section": "Reconciliation > Daily balance"}
+{"split": "test", "question": "How do I find which policies are causing a break?", "section": "Reconciliation > Working a break"}
+{"split": "test", "question": "When does an open break get escalated?", "section": "Reconciliation > Break ageing"}
+{"split": "test", "question": "Should I just retry a job that failed with the same error?", "section": "Reruns and Recovery > When to rerun"}
+{"split": "test", "question": "What state are the tables in if the job crashes halfway?", "section": "Reruns and Recovery > Partial failures"}
+{"split": "test", "question": "When can I reload several months of history?", "section": "Reruns and Recovery > Backfills"}
+{"split": "test", "question": "Can the data team correct a rejected value themselves?", "section": "Reject Handling > Ownership"}
+{"split": "test", "question": "Who receives the exception report?", "section": "Reject Handling > Exception report"}
+{"split": "test", "question": "Where are failed rows stored?", "section": "Reject Handling > Reject table"}
+{"split": "test", "question": "How do I get access to the warehouse?", "section": "Access and Privacy > Requesting access"}
+{"split": "test", "question": "Can I use production data for development?", "section": "Access and Privacy > Test data"}
+{"split": "test", "question": "What happens to someone's account when they quit?", "section": "Access and Privacy > Leavers"}
+{"split": "test", "question": "When does the on-call handover take place?", "section": "On-Call Guide > Rota"}
+{"split": "test", "question": "Who do I phone if a priority one issue drags on?", "section": "On-Call Guide > Escalation"}
+{"split": "test", "question": "When is the incident review due?", "section": "On-Call Guide > After an incident"}
+{"split": "test", "question": "How many reviewers does a reconciliation change need?", "section": "Change Process > Code review"}
+{"split": "test", "question": "Can we release on a Friday?", "section": "Change Process > Release window"}
+{"split": "test", "question": "What database engine does the warehouse run on?", "section": null}
+{"split": "test", "question": "How many people are on the data team?", "section": null}
+{"split": "test", "question": "What is the refund extract file format?", "section": null}
+{"split": "test", "question": "Does the exception report include customer phone numbers?", "section": null}
+{"split": "test", "question": "How do I book a meeting room?", "section": null}
+{"split": "test", "question": "What was last quarter's revenue?", "section": null}
+{"split": "test", "question": "Which vendor supplies the scheduling software?", "section": null}
+{"split": "test", "question": "How many vacation days do analysts get?", "section": null}
