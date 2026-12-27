@@ -1,0 +1,21 @@
+# Started by hand from the Actions tab. Runs the test questions through a real model.
+name: Full evaluation
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        mode: [bm25, dense, hybrid]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dense]"
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: ollama pull llama3.2 && ollama pull nomic-embed-text
+      - run: python -m eval.run --mode ${{ matrix.mode }} --answers | tee -a "$GITHUB_STEP_SUMMARY"
