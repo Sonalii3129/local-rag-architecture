@@ -17,22 +17,27 @@ flowchart LR
 
 ## Results
 
-Keyword retrieval on 30 held-out questions (`python -m eval.run`):
+Measured on 30 held-out questions, 22 answerable and 8 not, with `llama3.2` and `nomic-embed-text` on CPU ([run, December 2026](https://github.com/Sonalii3129/local-rag-architecture/actions/runs/52181459056)):
 
-| Measure | Result |
-|---|---|
-| Correct section ranked first | 17 of 22 |
-| Correct section in the top 4 | 21 of 22 |
-| Answerable questions passed to the model | 19 of 22 |
-| Unanswerable questions stopped before the model | 2 of 8 |
+| Measure | Keyword | Vector | Hybrid |
+|---|---|---|---|
+| Correct section ranked first | 17/22 | **21/22** | 17/22 |
+| Correct section in the top 4 | 21/22 | 22/22 | 22/22 |
+| Answered, citing the correct section | 10/22 | 9/22 | 11/22 |
+| Refused a question it could have answered | 12/22 | 13/22 | 11/22 |
+| Refused a question it could not answer | 8/8 | 8/8 | 8/8 |
 
-**The overlap check is the weak part.** It stopped 4 of 5 unanswerable questions in the development set but only 2 of 8 in the test set. "How many people are on the data team?" shares words with the documents, so it gets through. For those questions, refusing depends on the model following its instructions, and these numbers don't measure that.
+**It doesn't make things up here, but it refuses too often.** All 8 unanswerable questions were refused, and the 30 answers given across the three modes match the documents. The cost is that about half the answerable questions were refused too.
 
-The five questions not ranked first mostly use different words from the documents, such as "reload several months of history" for "backfills". That is the case vector search should help with.
+**Finding the right section is not the problem.** Vector search put it in the top 4 every time and still refused 13 questions:
 
-Vector, hybrid and full-answer results aren't published yet. The **Full evaluation** workflow in the Actions tab produces them.
+- **5: the model said the answer wasn't there.** All five are yes/no questions, such as "Can we release on a Friday?" The document says Tuesday to Thursday, and the model didn't make that step.
+- **4: the reply had no valid citation**, so the code rejected it.
+- **4: the word-overlap check stopped them** before the model was called. It compares words, so it blocks questions that vector search had matched by meaning.
 
-The eight documents describe a made-up data team. The documents and questions were written together for this project, so treat the scores as a regression check, not as a prediction for other documents.
+The next fixes are to try the overlap check on meaning instead of words, and to ask again when a citation is missing. Both need a fresh set of test questions, because these have now been studied.
+
+The eight documents describe a made-up data team and were written together with the questions. Thirty questions is a small set, so small gaps between columns mean little.
 
 ## Run it
 
@@ -69,7 +74,7 @@ To use your own files, set `DOCS_DIR` to a folder of `.md` files.
 ## Design choices
 
 - **Chunks follow headings.** A policy section usually answers one question, so splitting there keeps each answer whole and gives citations a readable name.
-- **BM25 is the default.** It needs no model, and it is the baseline vector search has to beat.
+- **BM25 is the default.** It needs no embedding model to be pulled first. Vector search ranks better, so use `RETRIEVER=dense` if you have one.
 - **Hybrid search uses reciprocal rank fusion.** BM25 scores and cosine distances aren't on the same scale, so it combines ranks instead.
 - **Citations are checked in code.** An answer with no citation, or one pointing at a source that wasn't supplied, becomes a refusal. This proves the source exists, not that it supports the sentence.
 - **The threshold was picked on the development questions only.** At 0.3 it blocked no answerable development question.
@@ -86,4 +91,4 @@ To use your own files, set `DOCS_DIR` to a folder of `.md` files.
 pytest
 ```
 
-The tests replace Ollama with a fake server, so they run without a model. CI fails if retrieval drops below the results above.
+The tests replace Ollama with a fake server, so they run without a model. CI fails if keyword retrieval drops below the results above. The **Full evaluation** workflow runs the questions through a real model.
