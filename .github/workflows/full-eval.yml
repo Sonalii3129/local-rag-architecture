@@ -7,7 +7,11 @@ jobs:
   evaluate:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
     strategy:
+      fail-fast: false
       matrix:
         mode: [bm25, dense, hybrid]
     steps:
@@ -17,5 +21,9 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dense]"
       - run: curl -fsSL https://ollama.com/install.sh | sh
+      - name: Start Ollama
+        run: |
+          nohup ollama serve > ollama.log 2>&1 &
+          curl --retry 30 --retry-delay 1 --retry-connrefused -fsS localhost:11434/api/version
       - run: ollama pull llama3.2 && ollama pull nomic-embed-text
       - run: python -m eval.run --mode ${{ matrix.mode }} --answers | tee -a "$GITHUB_STEP_SUMMARY"
