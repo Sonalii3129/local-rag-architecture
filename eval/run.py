@@ -46,14 +46,21 @@ def evaluate(pipeline: Pipeline, questions: list[dict], answers: bool = False) -
         "let_through": [q["question"] for q, s in zip(unanswerable, stopped, strict=True) if not s],
     }
     if answers:
-        cited = 0
-        for q in answerable:
-            answer = pipeline.ask(q["question"])
-            cited += q["section"] in [c.section for c in answer.citations]
-        result["answered_citing_expected_section"] = cited
-        result["unanswerable_refused"] = sum(
-            pipeline.ask(q["question"]).refused for q in unanswerable
+        replies = [(q, pipeline.ask(q["question"])) for q in questions]
+        result["answered_citing_expected_section"] = sum(
+            q["section"] in [c.section for c in a.citations] for q, a in replies if q["section"]
         )
+        result["answerable_refused"] = sum(a.refused for q, a in replies if q["section"])
+        result["unanswerable_refused"] = sum(a.refused for q, a in replies if not q["section"])
+        result["replies"] = [
+            {
+                "question": q["question"],
+                "expected": q["section"],
+                "answer": a.reason if a.refused else a.text,
+                "cited": [c.section for c in a.citations],
+            }
+            for q, a in replies
+        ]
     return result
 
 
